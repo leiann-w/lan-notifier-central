@@ -1,0 +1,22 @@
+## .NET build outputs
+bin/
+obj/
+artifacts/
+dist/
+
+## Visual Studio and JetBrains
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Build and debug files
+*.pdb
+*.log
+
+## Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini

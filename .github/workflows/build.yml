@@ -1,0 +1,53 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        runtime: [win-x64, win-x86, win-arm64]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        run: dotnet restore .\LanNotifier\LanNotifier.csproj
+
+      - name: Build
+        run: dotnet build .\LanNotifier\LanNotifier.csproj -c Release --no-restore
+
+      - name: Publish
+        run: >-
+          dotnet publish .\LanNotifier\LanNotifier.csproj
+          -c Release
+          -r ${{ matrix.runtime }}
+          --self-contained true
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:EnableCompressionInSingleFile=true
+          -p:DebugType=None
+          -o .\artifacts\${{ matrix.runtime }}
+
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: LAN-Notifier-${{ matrix.runtime }}
+          path: .\artifacts\${{ matrix.runtime }}\LanNotifier.exe
+          if-no-files-found: error
