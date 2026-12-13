@@ -1,0 +1,73 @@
+<Window x:Class="LanNotifier.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="LAN Notifier" Width="600" Height="690" MinWidth="520" MinHeight="640"
+        WindowStartupLocation="CenterScreen" Background="{StaticResource Background}"
+        FlowDirection="LeftToRight" FontFamily="Segoe UI">
+    <Grid Margin="28">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" MinHeight="90" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="110" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Send a notification" FontSize="25" FontWeight="Bold" Foreground="#172033" />
+        <TextBlock Grid.Row="1" Margin="0,8,0,16" Foreground="#667085" TextWrapping="Wrap"
+                   Text="This message will appear on every computer running LAN Notifier." />
+
+        <!-- Presets: pick one to load it, or type a new name and save the message below. -->
+        <DockPanel Grid.Row="2" Margin="0,0,0,10">
+            <TextBlock Text="Preset" VerticalAlignment="Center" Margin="0,0,10,0" Foreground="#667085" />
+            <Button DockPanel.Dock="Right" Content="Delete" Margin="8,0,0,0" Padding="14,6"
+                    Click="DeletePresetButton_Click" />
+            <Button DockPanel.Dock="Right" Content="Save preset" Margin="8,0,0,0" Padding="14,6"
+                    Click="SavePresetButton_Click" />
+            <ComboBox x:Name="PresetBox" IsEditable="True" IsTextSearchEnabled="False"
+                      DisplayMemberPath="Name" VerticalContentAlignment="Center"
+                      SelectionChanged="PresetBox_SelectionChanged"
+                      ToolTip="Choose a preset, or type a name for a new one" />
+        </DockPanel>
+
+        <Border Grid.Row="3" Background="White" CornerRadius="12" BorderBrush="#DFE5EE" BorderThickness="1" Padding="3">
+            <TextBox x:Name="MessageTextBox" AcceptsReturn="True" TextWrapping="Wrap"
+                     VerticalScrollBarVisibility="Auto" BorderThickness="0" Padding="14"
+                     FontSize="15" MaxLength="2000" FlowDirection="LeftToRight"
+                     ToolTip="Enter your notification message" />
+        </Border>
+
+        <TextBlock x:Name="StatusText" Grid.Row="4" Margin="0,10,0,10" Foreground="#667085"
+                   TextWrapping="Wrap" Text="Ready to send" />
+        <Button x:Name="SendButton" Grid.Row="5" Height="46" Content="Send now"
+                Click="SendButton_Click" />
+
+        <TextBlock Grid.Row="6" Text="Send later" FontSize="17" FontWeight="Bold" Foreground="#172033"
+                   Margin="0,18,0,8" />
+        <WrapPanel Grid.Row="7" Margin="0,0,0,8">
+            <DatePicker x:Name="SchedulePicker" Width="140" Margin="0,0,8,0" VerticalAlignment="Center">
+                <DatePicker.Resources>
+                    <!-- Keep the app's blue button style off the calendar's own buttons. -->
+                    <Style x:Key="{x:Type Button}" TargetType="Button" />
+                </DatePicker.Resources>
+            </DatePicker>
+            <TextBox x:Name="ScheduleTimeBox" Width="60" Margin="0,0,8,0" Padding="4" MaxLength="5"
+                     VerticalAlignment="Center" ToolTip="24-hour time, for example 14:30" />
+            <ComboBox x:Name="RepeatBox" Width="100" Margin="0,0,8,0" VerticalAlignment="Center" />
+            <Button Content="Schedule message" Padding="14,6" Click="ScheduleButton_Click" />
+        </WrapPanel>
+        <ListBox x:Name="ScheduleList" Grid.Row="8" DisplayMemberPath="Summary"
+                 SelectedValuePath="Id" BorderBrush="#DFE5EE" />
+        <DockPanel Grid.Row="9" Margin="0,8,0,0">
+            <Button DockPanel.Dock="Right" Content="Remove selected" Padding="14,6" Margin="8,0,0,0"
+                    Click="RemoveScheduleButton_Click" />
+            <TextBlock Foreground="#98A2B3" TextWrapping="Wrap" VerticalAlignment="Center"
+                       Text="Scheduled messages send only while this computer is awake and LAN Notifier is running." />
+        </DockPanel>
+    </Grid>
+</Window>
