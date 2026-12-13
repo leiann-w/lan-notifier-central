@@ -6,6 +6,8 @@ LAN Notifier is a lightweight Windows desktop app for broadcasting short notific
 
 - Sends notifications over the local network using UDP broadcast
 - Shows the message, Windows username, computer name, and send time
+- Saves reusable messages as presets
+- Schedules messages once, daily, on weekdays (Monday to Friday), or weekly
 - Runs quietly in the Windows system tray
 - Starts automatically when the current user signs in
 - Prevents multiple instances from running on the same computer
@@ -37,6 +39,20 @@ HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run
 ```
 
 Move the executable to its permanent location before the first run. If it is moved later, launch it again from the new location to update the startup entry.
+
+## Message presets
+
+Type a message, type a name in the **Preset** box, and select **Save preset**. Choose a preset from the list to load its message. Saving under an existing name replaces that preset.
+
+## Scheduled messages
+
+Type a message (or load a preset), choose a date, a 24-hour time, and how often it repeats, then select **Schedule message**. To change a scheduled message, remove it and add it again.
+
+- Messages are sent only by the computer that scheduled them, while it is awake and LAN Notifier is running (the tray is enough).
+- A message that is more than 5 minutes late is not sent. A one-time message stays in the list marked as missed; a repeating one moves to its next time.
+- Editing a preset does not change messages already scheduled from it.
+
+Presets and schedules are saved to `presets.json` and `schedules.json` in `%APPDATA%\LanNotifier` (one set per Windows user). The app loads them when it starts, so they survive a shutdown or restart. If a file does not exist, an empty one is created.
 
 ## Build from source
 

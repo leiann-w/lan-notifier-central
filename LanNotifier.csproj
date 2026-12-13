@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>LanNotifier</AssemblyName>
+    <RootNamespace>LanNotifier</RootNamespace>
+    <AssemblyTitle>LAN Notifier</AssemblyTitle>
+    <Description>Lightweight serverless notifications for Windows computers on a local network.</Description>
+    <Product>LAN Notifier</Product>
+    <Version>1.0.0</Version>
+    <Authors>LAN Notifier contributors</Authors>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>None</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <RuntimeIdentifiers>win-x64;win-x86;win-arm64</RuntimeIdentifiers>
+  </PropertyGroup>
+</Project>
