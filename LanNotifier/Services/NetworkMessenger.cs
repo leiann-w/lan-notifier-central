@@ -21,11 +21,20 @@ public static class NetworkMessenger
             .Distinct()
             .Select(ip => new IPEndPoint(ip, Port));
 
+        var sent = false;
+        SocketException? failure = null;
         foreach (var endpoint in endpoints)
         {
-            try { await client.SendAsync(payload, endpoint); }
-            catch (SocketException) { /* Other adapters can still deliver the message. */ }
+            try
+            {
+                await client.SendAsync(payload, endpoint);
+                sent = true;
+            }
+            catch (SocketException ex) { failure = ex; /* Other adapters can still deliver the message. */ }
         }
+
+        // Report a total failure, so the user sees it and the scheduler retries.
+        if (!sent && failure is not null) throw failure;
     }
 
     private static IEnumerable<IPAddress> GetBroadcastAddresses()

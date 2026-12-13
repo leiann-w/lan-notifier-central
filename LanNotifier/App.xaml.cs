@@ -1,6 +1,8 @@
 using System.Diagnostics;
+using System.IO;
 using System.Threading;
 using System.Windows;
+using System.Windows.Threading;
 using LanNotifier.Services;
 
 namespace LanNotifier;
@@ -10,6 +12,9 @@ public partial class App : System.Windows.Application
     private Mutex? _singleInstance;
     private NotificationReceiver? _receiver;
     private System.Windows.Forms.NotifyIcon? _trayIcon;
+    private PresetLibrary? _presets;
+    private Scheduler? _scheduler;
+    private readonly DispatcherTimer _scheduleTimer = new() { Interval = TimeSpan.FromSeconds(1) };
 
     protected override void OnStartup(StartupEventArgs e)
     {
@@ -32,7 +37,14 @@ public partial class App : System.Windows.Application
         });
         _receiver.Start();
 
-        var window = new MainWindow();
+        var dataFolder = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "LanNotifier");
+        _presets = new PresetLibrary(Path.Combine(dataFolder, "presets.json"));
+        _scheduler = new Scheduler(Path.Combine(dataFolder, "schedules.json"), NetworkMessenger.SendAsync);
+        _scheduleTimer.Tick += async (_, _) => await _scheduler.TickAsync();
+        _scheduleTimer.Start(); // Runs in the tray too, not only while the window is open.
+
+        var window = new MainWindow(_presets, _scheduler);
         MainWindow = window;
         if (!e.Args.Contains("--startup", StringComparer.OrdinalIgnoreCase))
             window.Show();
@@ -116,7 +128,7 @@ public partial class App : System.Windows.Application
 
     private void ShowMainWindow()
     {
-        MainWindow ??= new MainWindow();
+        if (MainWindow is null) return; // Still starting up.
         MainWindow.Show();
         MainWindow.WindowState = WindowState.Normal;
         MainWindow.Activate();
@@ -124,6 +136,7 @@ public partial class App : System.Windows.Application
 
     private void ExitApplication()
     {
+        _scheduleTimer.Stop();
         _receiver?.Dispose();
         if (_trayIcon is not null)
         {

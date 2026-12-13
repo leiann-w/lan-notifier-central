@@ -48,8 +48,11 @@ public sealed class NotificationReceiver : IDisposable
 
     public void Dispose()
     {
+        // Called both by tray Exit and by OnExit, so it must be safe to repeat.
         _cancellation?.Cancel();
         _client?.Dispose();
         _cancellation?.Dispose();
+        _cancellation = null;
+        _client = null;
     }
 }
